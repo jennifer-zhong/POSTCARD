@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create a travel postcard and keep your favorite trip memories in a scrapbook."
+    />
+    <title>Postcard Studio | POSTCARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Postcard home"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Discover</a>
+        <a href="trip.html">Trip planner</a>
+        <a class="active" href="keepsakes.html">Postcard studio</a>
+      </nav>
+      <button
+        class="button button-outline my-trips-button"
+        id="myTripsButton"
+        type="button"
+      >
+        My trips <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="postcard-section keepsake-hero" id="postcard">
+        <div class="postcard-intro">
+          <p class="eyebrow">A LITTLE SOMETHING TO KEEP</p>
+          <h1>Wish you were<br /><em>here.</em></h1>
+          <p>
+            Turn a favorite photo into a postcard from somewhere wonderful. Add
+            a note, choose a paper tint, and save it to your collection.
+          </p>
+          <label class="button button-light upload-button" for="photoUpload"
+            >Upload a photo <span>↑</span></label
+          >
+          <input
+            class="sr-only"
+            id="photoUpload"
+            type="file"
+            accept="image/*"
+          />
+          <p class="small-note">
+            Your postcard is created in this browser. Your photo is not
+            uploaded.
+          </p>
+        </div>
+        <div class="postcard-workspace">
+          <div class="postcard" id="postcardCanvas">
+            <div class="postcard-front">
+              <div class="postcard-photo" id="postcardPhoto">
+                <span class="photo-placeholder">YOUR PHOTO GOES HERE</span>
+              </div>
+              <div class="postcard-front-caption" id="postcardFrontCaption">
+                Greetings from somewhere lovely
+              </div>
+              <span class="postcard-front-stamp">✳</span>
+            </div>
+            <div class="postcard-back">
+              <div class="postmark-circle">POST<br />MARK</div>
+              <div class="postcard-back-title" id="postcardGreetingPreview">
+                Wish you were here!
+              </div>
+              <div class="postcard-message" id="postcardMessagePreview">
+                A little sunshine, a new favorite place, and memories to bring
+                home.
+              </div>
+              <div class="postcard-lines"><i></i><i></i><i></i></div>
+              <div class="postcard-stamp">✉</div>
+            </div>
+            <div
+              class="decoration-layer"
+              id="postcardDecorationLayer"
+              data-decoration-layer="postcard"
+              aria-label="Postcard decorations"
+            ></div>
+          </div>
+          <div class="postcard-controls">
+            <label
+              >Postcard greeting<input
+                id="postcardGreeting"
+                type="text"
+                maxlength="48"
+                placeholder="Wish you were here!"
+                value="Wish you were here!"
+            /></label>
+            <label
+              >Postcard location<input
+                id="postcardLocation"
+                type="text"
+                placeholder="Greetings from..."
+                value="Greetings from somewhere lovely"
+            /></label>
+            <label
+              >Your message<textarea
+                id="postcardMessage"
+                rows="2"
+                placeholder="Write a little note..."
+              >
+A little sunshine, a new favorite place, and memories to bring home.</textarea>
+            </label>
+            <label
+              >Background<select id="postcardTheme">
+                <option value="cream">Vintage paper</option>
+                <option value="blue">Coastal blue</option>
+                <option value="pink">Rose postcard</option>
+                <option value="sage">Sage & olive</option>
+              </select></label
+            >
+            <div class="postcard-buttons">
+              <button
+                class="button button-outline"
+                id="savePostcardButton"
+                type="button"
+              >
+                Save to scrapbook</button
+              ><button
+                class="button button-dark"
+                id="downloadPostcardButton"
+                type="button"
+              >
+                Download postcard ↓
+              </button>
+            </div>
+            <p class="saved-message" id="postcardStatus" aria-live="polite"></p>
+          </div>
+          <div class="decoration-tools">
+            <div>
+              <p class="eyebrow">POSTMARKS & PAPER BITS</p>
+              <p class="decoration-caption">
+                Drag a sticker onto your card, or tap to place it.
+              </p>
+            </div>
+            <div
+              class="sticker-tray"
+              data-decoration-target="postcard"
+              aria-label="Postcard stickers"
+            >
+              <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="flower"
+                aria-label="Flower bouquet sticker"
+                title="Flower bouquet"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=240&h=240&q=85"
+                  alt="Vintage bouquet of flowers"
+                  crossorigin="anonymous"
+                />
+              </button>
+              <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="postcard"
+                aria-label="Postcard stamp sticker"
+                title="Postcard stamp"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=240&h=240&q=85"
+                  alt="Vintage travel journal"
+                  crossorigin="anonymous"
+                />
+              </button>
+              <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="coast"
+                aria-label="Coastal travel sticker"
+                title="Coastal escape"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=240&h=240&q=85"
+                  alt="Sunny vintage-style beach"
+                  crossorigin="anonymous"
+                />
+              </button>
+              <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="postmark"
+                aria-label="Postmark sticker"
+                title="Postmark"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=240&h=240&q=85"
+                  alt="Handwritten travel letter"
+                  crossorigin="anonymous"
+                />
+              </button>
+              <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="postcard-flower"
+                aria-label="Postcard flower sticker"
+                title="Postcard flower"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=240&h=240&q=85"
+                  alt="Leafy botanical postcard sticker"
+                  crossorigin="anonymous"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scrapbook-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR TRAVEL COLLECTION</p>
+            <h2>The scrapbook</h2>
+          </div>
+          <button
+            class="button button-outline"
+            id="exportScrapbookButton"
+            type="button"
+          >
+            Export scrapbook ↓
+          </button>
+        </div>
+        <p class="scrapbook-decorate-intro">
+          Your scrapbook gathers the postcards you decorate and save above.
+        </p>
+        <div class="scrapbook-canvas" id="scrapbookCanvas">
+          <div id="scrapbookGrid" class="scrapbook-grid">
+            <div class="empty-state">
+              Your saved postcards will appear here.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <p>Plan the trip. Keep the memories.</p>
+      <span>MADE FOR THE WAY YOU WANDER ✳</span>
+    </footer>
+    <dialog
+      class="trips-dialog"
+      id="tripsDialog"
+      aria-labelledby="tripsDialogTitle"
+    >
+      <div class="trips-dialog-heading">
+        <div>
+          <p class="eyebrow">YOUR TRAVEL DESK</p>
+          <h2 id="tripsDialogTitle">My trips</h2>
+        </div>
+        <button
+          class="icon-close"
+          id="closeTripsDialog"
+          type="button"
+          aria-label="Close saved trips"
+        >
+          ×
+        </button>
+      </div>
+      <div id="savedTripsList" class="saved-trips-list"></div>
+      <button
+        class="button button-dark button-full"
+        id="newTripButton"
+        type="button"
+      >
+        Start a new trip <span aria-hidden="true">→</span>
+      </button>
+    </dialog>
+    <div
+      class="site-toast"
+      id="siteToast"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

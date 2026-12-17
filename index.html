@@ -1,209 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover destinations, plan trips, and turn travel memories into personalized postcards.">
-  <title>POSTCARD | Plan the trip. Keep the memories.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Postmark home"><span class="brand-mark">P.</span><span>POSTCARD</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#discover">Discover</a>
-      <a href="#planner">My itinerary</a>
-      <a href="#postcard">Postcard studio</a>
-    </nav>
-    <button class="button button-outline header-button" id="savedTripButton">My trip <span aria-hidden="true">↗</span></button>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find your next destination, plan a thoughtful trip, and keep the journey in postcards."
+    />
+    <title>POSTCARD | Letters from elsewhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Postcard home"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a class="active" href="index.html">Discover</a>
+        <a href="trip.html">Trip planner</a>
+        <a href="keepsakes.html">Postcard studio</a>
+      </nav>
+      <button
+        class="button button-outline my-trips-button"
+        id="myTripsButton"
+        type="button"
+      >
+        My trips <span aria-hidden="true">↗</span>
+      </button>
+    </header>
 
-  <main>
-    <section class="hero" id="discover">
-      <div class="hero-copy">
-        <p class="eyebrow">A LITTLE MORE ADVENTURE, A LITTLE MORE YOU</p>
-        <h1>Go somewhere.<br><em>Keep the feeling.</em></h1>
-        <p class="hero-description">Find a place worth exploring, plan a trip that feels like yours, and turn the moments into keepsakes.</p>
-        <form class="destination-search" id="destinationForm">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <label class="sr-only" for="destinationInput">Where do you want to go?</label>
-          <input id="destinationInput" type="text" placeholder="Where do you want to go?" autocomplete="off" required>
-          <button class="button button-dark" type="submit">Explore <span aria-hidden="true">→</span></button>
-        </form>
-        <p class="search-hint" id="searchMessage">Try a city, country, or somewhere you've always wanted to visit.</p>
-        <div class="hero-links"><a href="#quiz">Not sure where to go? Take the destination quiz <span>↗</span></a></div>
-      </div>
-      <div class="hero-art">
-        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=85" alt="Paris rooftops and the Eiffel Tower">
-        <div class="photo-note"><span>01 / THE CITY EDIT</span><strong>Somewhere in Paris</strong></div>
-        <div class="stamp">GO<br>EXPLORE</div>
-      </div>
-    </section>
-
-    <section class="section popular-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">A FEW PLACES TO START</p><h2>Popular destinations</h2></div>
-        <span class="section-aside">Your next chapter is out there.</span>
-      </div>
-      <div class="destination-grid" id="presetDestinations">
-        <button class="destination-card" data-city="Paris">
-          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Eiffel Tower in Paris">
-          <span class="destination-card-label"><strong>Paris</strong><small>France · Art & cafés</small></span>
-        </button>
-        <button class="destination-card" data-city="Tokyo">
-          <img src="https://images.unsplash.com/photo-1540959733332-eab4de?auto=format&fit=crop&w=900&q=80" alt="Tokyo city skyline" onerror="this.src='https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80'">
-          <span class="destination-card-label"><strong>Tokyo</strong><small>Japan · Culture & food</small></span>
-        </button>
-        <button class="destination-card" data-city="Rome">
-          <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80" alt="Colosseum in Rome">
-          <span class="destination-card-label"><strong>Rome</strong><small>Italy · History & food</small></span>
-        </button>
-        <button class="destination-card" data-city="New York">
-          <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=80" alt="New York skyline" onerror="this.src='https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=80'">
-          <span class="destination-card-label"><strong>New York</strong><small>USA · City & culture</small></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="quiz-section" id="quiz">
-      <div class="quiz-intro">
-        <p class="eyebrow">YOUR KIND OF GETAWAY</p>
-        <h2>Let the next destination<br>find <em>you.</em></h2>
-        <p>Answer a few quick questions and we'll match you with a destination based on the kind of trip you want.</p>
-        <div class="quiz-doodle">✳</div>
-      </div>
-      <form class="quiz-card" id="quizForm">
-        <div class="quiz-topline"><span>THE DESTINATION FINDER</span><span>01 — 04</span></div>
-        <div class="quiz-field">
-          <label for="tripStyle">What kind of trip sounds best?</label>
-          <select id="tripStyle">
-            <option value="culture">Culture, museums & history</option>
-            <option value="food">Food, cafés & local experiences</option>
-            <option value="nature">Nature, outdoors & scenery</option>
-            <option value="relax">Relaxation, beaches & slow days</option>
-            <option value="adventure">Adventure & exploring</option>
-          </select>
+    <main>
+      <section class="hero mail-hero" id="discover">
+        <img
+          class="hero-backdrop"
+          src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=2200&q=90"
+          alt="Paris rooftops and the Eiffel Tower"
+        />
+        <div class="hero-mail-cancel" aria-hidden="true">
+          PAR AVION<br /><span>POSTCARD · 001</span>
         </div>
-        <div class="quiz-field">
-          <label for="tripBudget">Approximate budget per person</label>
-          <select id="tripBudget">
-            <option value="low">Under $1,000</option>
-            <option value="mid" selected>$1,000–$2,500</option>
-            <option value="high">$2,500+</option>
-          </select>
+        <div class="hero-copy">
+          <p class="eyebrow">POSTMARKS FROM SOMEWHERE NEW</p>
+          <h1>Wish you were<br /><em>somewhere.</em></h1>
+          <p class="hero-description">
+            Find the place that stays with you. Plan a few good days, then bring
+            home a little proof you went.
+          </p>
+          <form class="destination-search" id="destinationForm">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="destinationInput"
+              >Search for a destination</label
+            >
+            <input
+              id="destinationInput"
+              type="text"
+              placeholder="A city, coast, or faraway place"
+              autocomplete="off"
+              required
+            />
+            <button class="button button-dark" type="submit">
+              Find a place <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="search-hint" id="searchMessage" aria-live="polite">
+            Search to open the live map and start an itinerary.
+          </p>
+          <div class="postmark-line">
+            <span>BY AIR MAIL</span><i></i><span>EST. ANYWHERE</span>
+          </div>
         </div>
-        <div class="quiz-row">
-          <div class="quiz-field">
-            <label for="tripLength">Trip length</label>
-            <select id="tripLength"><option value="weekend">2–4 days</option><option value="week" selected>5–7 days</option><option value="long">8+ days</option></select>
+        <a class="hero-scroll-link" href="#popular">
+          <span>Explore popular destinations</span>
+          <b aria-hidden="true">↓</b>
+        </a>
+      </section>
+
+      <section class="section popular-section" id="popular">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A FEW PLACES TO BEGIN</p>
+            <h2>Popular destinations</h2>
+          </div>
+          <span class="section-aside">Pick a pin. See where it takes you.</span>
+        </div>
+        <div class="destination-grid" id="presetDestinations">
+          <button class="destination-card" data-city="Paris">
+            <img
+              src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+              alt="Eiffel Tower in Paris"
+            />
+            <span class="destination-card-label"
+              ><strong>Paris</strong><small>France · Art & cafés</small></span
+            >
+          </button>
+          <button class="destination-card" data-city="Tokyo">
+            <img
+              src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80"
+              alt="Tokyo at night"
+            />
+            <span class="destination-card-label"
+              ><strong>Tokyo</strong><small>Japan · Culture & food</small></span
+            >
+          </button>
+          <button class="destination-card" data-city="Rome">
+            <img
+              src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80"
+              alt="Colosseum in Rome"
+            />
+            <span class="destination-card-label"
+              ><strong>Rome</strong><small>Italy · History & food</small></span
+            >
+          </button>
+          <button class="destination-card" data-city="New York">
+            <img
+              src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=80"
+              alt="New York skyline"
+            />
+            <span class="destination-card-label"
+              ><strong>New York</strong
+              ><small>USA · City & culture</small></span
+            >
+          </button>
+        </div>
+        <a class="section-scroll-link" href="#quiz">
+          <span>Still unsure? Take our destination quiz.</span>
+          <b aria-hidden="true">↓</b>
+        </a>
+      </section>
+
+      <section class="quiz-section" id="quiz">
+        <div class="quiz-intro">
+          <h2>Let the next destination<br />find <em>you.</em></h2>
+          <p>
+            Tell us what a good trip looks like. Get one city picked around your
+            season, budget, and way of wandering.
+          </p>
+          <div class="quiz-doodle">✳</div>
+        </div>
+        <form class="quiz-card" id="quizForm">
+          <div class="quiz-topline">
+            <span>THE DESTINATION FINDER</span>
           </div>
           <div class="quiz-field">
-            <label for="tripWeather">Preferred weather</label>
-            <select id="tripWeather"><option value="warm">Warm & sunny</option><option value="mild" selected>Mild</option><option value="cool">Cool</option><option value="any">No preference</option></select>
+            <label for="tripStyle">What kind of trip sounds best?</label>
+            <select id="tripStyle">
+              <option value="culture">Culture, museums & history</option>
+              <option value="food">Food, cafés & local experiences</option>
+              <option value="nature">Nature, outdoors & scenery</option>
+              <option value="relax">Relaxation, beaches & slow days</option>
+              <option value="adventure">Adventure & exploring</option>
+            </select>
           </div>
-        </div>
-        <button class="button button-dark button-full" type="submit">Find my destination <span>→</span></button>
-        <p class="quiz-result" id="quizResult" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section class="explore-section" id="explore">
-      <div class="section-heading">
-        <div><p class="eyebrow">GET TO KNOW THE PLACE</p><h2 id="destinationTitle">Explore a destination</h2></div>
-        <div class="weather-pill" id="weatherInfo">Weather will appear here</div>
-      </div>
-      <div class="explore-layout">
-        <div class="map-panel">
-          <div id="map" aria-label="Map showing destination activities"></div>
-          <div class="map-caption"><span class="map-dot"></span> Select a place to add it to your itinerary</div>
-        </div>
-        <div class="places-panel">
-          <div class="places-header"><div><h3>Places to explore</h3><p>Sample recommendations for your destination</p></div><span class="place-count" id="placeCount">0 places</span></div>
-          <div class="place-list" id="placeList">
-            <div class="empty-state">Search for a destination to discover places to visit.</div>
+          <div class="quiz-field">
+            <label for="tripBudget">Budget per person, excluding flights</label>
+            <select id="tripBudget">
+              <option value="under-500">Under $500</option>
+              <option value="500-1000">$500–$1,000</option>
+              <option value="1000-2500" selected>$1,000–$2,500</option>
+              <option value="2500-5000">$2,500–$5,000</option>
+              <option value="over-5000">$5,000+</option>
+            </select>
           </div>
-        </div>
-      </div>
-      <p class="api-note">The starter version uses sample place listings and live geocoding/weather. Connect a places provider to populate real attractions, ratings, photos, and reviews.</p>
-    </section>
-
-    <section class="planner-section" id="planner">
-      <div class="section-heading">
-        <div><p class="eyebrow">MAKE THE DAYS YOURS</p><h2>Your trip, your itinerary</h2></div>
-        <div class="planner-actions"><button class="button button-outline" id="saveTripButton">Save trip</button><button class="button button-dark" id="exportTripButton">Export itinerary ↓</button></div>
-      </div>
-      <div class="trip-details">
-        <label>Trip name<input id="tripName" type="text" value="My next adventure"></label>
-        <label>Start date<input id="startDate" type="date"></label>
-        <label>Number of days<select id="dayCount"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-        <label>Estimated budget ($)<input id="tripBudgetAmount" type="number" min="0" value="1500"></label>
-      </div>
-      <div class="planner-board">
-        <aside class="activity-bank">
-          <div class="bank-heading"><h3>Saved activities</h3><span>DRAG TO A DAY</span></div>
-          <p class="bank-description">Add places from the destination explorer, then drag them into your schedule.</p>
-          <div id="activityBank" class="activity-bank-list"><div class="empty-state">Explore a destination and add places to get started.</div></div>
-          <div class="add-custom">
-            <h4>Add your own activity</h4>
-            <input id="customActivityName" type="text" placeholder="e.g. Dinner reservation">
-            <button class="button button-outline button-full" id="addCustomActivity" type="button">+ Add activity</button>
-          </div>
-        </aside>
-        <div class="days-area" id="daysArea"></div>
-      </div>
-      <div class="planner-footer"><span id="activitySummary">0 planned activities</span><strong>Estimated activity cost: <span id="totalCost">$0</span></strong></div>
-    </section>
-
-    <section class="postcard-section" id="postcard">
-      <div class="postcard-intro">
-        <p class="eyebrow">A LITTLE SOMETHING TO KEEP</p>
-        <h2>Wish you were<br><em>here.</em></h2>
-        <p>Turn a favorite photo into a postcard from somewhere wonderful. Add a note, choose a background, and save it to your collection.</p>
-        <label class="button button-light upload-button" for="photoUpload">Upload a photo <span>↑</span></label>
-        <input class="sr-only" id="photoUpload" type="file" accept="image/*">
-        <p class="small-note">Your postcard is created in your browser. Your photo is not uploaded to a server.</p>
-      </div>
-      <div class="postcard-workspace">
-        <div class="postcard" id="postcardCanvas">
-          <div class="postcard-front">
-            <div class="postcard-photo" id="postcardPhoto">
-              <span class="photo-placeholder">YOUR PHOTO GOES HERE</span>
+          <div class="quiz-row">
+            <div class="quiz-field">
+              <label for="tripLength">Trip length</label
+              ><select id="tripLength">
+                <option value="2-4 days">2–4 days</option>
+                <option value="5-7 days" selected>5–7 days</option>
+                <option value="8-14 days">8–14 days</option>
+                <option value="15+ days">15+ days</option>
+              </select>
             </div>
-            <div class="postcard-front-caption" id="postcardFrontCaption">Greetings from somewhere lovely</div>
-            <span class="postcard-front-stamp">✳</span>
+            <div class="quiz-field">
+              <label for="tripWeather">Weather mood</label
+              ><select id="tripWeather">
+                <option value="warm and sunny">Warm & sunny</option>
+                <option value="mild">Mild</option>
+                <option value="cool">Cool</option>
+                <option value="any weather">No preference</option>
+              </select>
+            </div>
           </div>
-          <div class="postcard-back">
-            <div class="postmark-circle">POST<br>MARK</div>
-            <div class="postcard-back-title">Wish you were here!</div>
-            <div class="postcard-message" id="postcardMessagePreview">A little sunshine, a new favorite place, and memories to bring home.</div>
-            <div class="postcard-lines"><i></i><i></i><i></i></div>
-            <div class="postcard-stamp">✉</div>
+          <div class="quiz-row">
+            <div class="quiz-field">
+              <label for="tripVisitMonth">When do you plan to visit?</label>
+              <div class="visit-date-fields">
+                <select id="tripVisitMonth" aria-label="Visit month">
+                  <option value="">Month</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+                <select id="tripVisitYear" aria-label="Visit year">
+                  <option value="">Year</option>
+                  <option>2026</option>
+                  <option>2027</option>
+                  <option>2028</option>
+                  <option>2029</option>
+                  <option>2030</option>
+                  <option>2031</option>
+                  <option>2032</option>
+                </select>
+              </div>
+            </div>
+            <div class="quiz-field">
+              <label for="tripCompanions">Who is travelling?</label
+              ><select id="tripCompanions">
+                <option value="solo">Just me</option>
+                <option value="partner">A partner</option>
+                <option value="friends">Friends</option>
+                <option value="family">Family</option>
+              </select>
+            </div>
           </div>
+          <button class="button button-dark button-full" type="submit">
+            Find my destination <span>→</span>
+          </button>
+          <p class="quiz-result" id="quizResult" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <p>Plan the trip. Keep the memories.</p>
+      <span>MADE FOR THE WAY YOU WANDER ✳</span>
+    </footer>
+    <dialog
+      class="trips-dialog"
+      id="tripsDialog"
+      aria-labelledby="tripsDialogTitle"
+    >
+      <div class="trips-dialog-heading">
+        <div>
+          <p class="eyebrow">YOUR TRAVEL DESK</p>
+          <h2 id="tripsDialogTitle">My trips</h2>
         </div>
-        <div class="postcard-controls">
-          <label>Postcard location<input id="postcardLocation" type="text" placeholder="Greetings from..." value="Greetings from somewhere lovely"></label>
-          <label>Your message<textarea id="postcardMessage" rows="2" placeholder="Write a little note...">A little sunshine, a new favorite place, and memories to bring home.</textarea></label>
-          <label>Background<select id="postcardTheme"><option value="cream">Vintage paper</option><option value="blue">Coastal blue</option><option value="pink">Rose postcard</option><option value="sage">Sage & olive</option></select></label>
-          <div class="postcard-buttons"><button class="button button-outline" id="savePostcardButton">Save to scrapbook</button><button class="button button-dark" id="downloadPostcardButton">Download postcard ↓</button></div>
-          <p class="saved-message" id="postcardStatus" aria-live="polite"></p>
-        </div>
+        <button
+          class="icon-close"
+          id="closeTripsDialog"
+          type="button"
+          aria-label="Close saved trips"
+        >
+          ×
+        </button>
       </div>
-    </section>
-
-    <section class="scrapbook-section">
-      <div class="section-heading"><div><p class="eyebrow">YOUR TRAVEL COLLECTION</p><h2>The scrapbook</h2></div><span class="section-aside">Little reminders of big adventures.</span></div>
-      <div id="scrapbookGrid" class="scrapbook-grid"><div class="empty-state">Your saved postcards will appear here.</div></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">P.</span><span>POSTCARD</span></a><p>Plan the trip. Keep the memories.</p><span>MADE FOR THE WAY YOU WANDER ✳</span></footer>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="script.js"></script>
-</body>
+      <div id="savedTripsList" class="saved-trips-list"></div>
+      <button
+        class="button button-dark button-full"
+        id="newTripButton"
+        type="button"
+      >
+        Start a new trip <span aria-hidden="true">→</span>
+      </button>
+    </dialog>
+    <div
+      class="site-toast"
+      id="siteToast"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script src="app.js"></script>
+  </body>
 </html>

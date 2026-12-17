@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find real places to visit and shape them into your travel itinerary."
+    />
+    <title>Trip Planner | POSTCARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Postcard home"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Discover</a>
+        <a class="active" href="trip.html">Trip planner</a>
+        <a href="keepsakes.html">Postcard studio</a>
+      </nav>
+      <button
+        class="button button-outline my-trips-button"
+        id="myTripsButton"
+        type="button"
+      >
+        My trips <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="trip-page-intro">
+        <a class="back-discover" href="index.html">← Back to Discover</a>
+        <p class="eyebrow">A GOOD TRIP, IN THE MAKING</p>
+        <h1>Search for a destination.</h1>
+        <p>
+          Search a destination to find real local places, ratings, photos, and
+          recent reviews. Save the ones you like, then arrange them by day.
+        </p>
+        <form class="destination-search" id="destinationForm">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="destinationInput"
+            >Search for a destination</label
+          >
+          <input
+            id="destinationInput"
+            type="text"
+            placeholder="Try Kyoto, Lisbon, or Mexico City"
+            autocomplete="off"
+            required
+          />
+          <button class="button button-dark" type="submit">
+            Search places <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p id="destinationStatus" class="search-hint" aria-live="polite">
+          Enter a destination to load its map and popular attractions.
+        </p>
+      </section>
+
+      <section class="explore-section" id="explore">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE GUIDE</p>
+            <h2 id="destinationTitle">Explore a destination</h2>
+          </div>
+          <button
+            class="button button-outline change-destination-button"
+            id="changeDestinationButton"
+            type="button"
+            hidden
+          >
+            Change destination
+          </button>
+          <div class="weather-pill" id="weatherInfo">
+            Weather appears after a search
+          </div>
+        </div>
+        <div class="explore-layout">
+          <div class="map-panel">
+            <div id="map" aria-label="Map showing real places to visit"></div>
+            <div class="map-caption">
+              <span class="map-dot"></span> Choose a pin or save a place to your
+              itinerary
+            </div>
+          </div>
+          <div class="places-panel">
+            <div class="places-header">
+              <div>
+                <h3>Popular places</h3>
+                <p>Live results from Google Places</p>
+              </div>
+              <span class="place-count" id="placeCount">0 places</span>
+            </div>
+            <div
+              class="place-mode"
+              role="group"
+              aria-label="Choose places to browse"
+            >
+              <button
+                class="place-mode-button is-active"
+                type="button"
+                data-place-mode="attractions"
+                aria-pressed="true"
+              >
+                Popular places
+              </button>
+              <button
+                class="place-mode-button"
+                type="button"
+                data-place-mode="restaurants"
+                aria-pressed="false"
+              >
+                Restaurants
+              </button>
+            </div>
+            <div class="place-list" id="placeList">
+              <div class="empty-state">
+                Search for a destination to discover real attractions.
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="api-note">
+          Ratings and review counts come from Google Places. Reviews load only
+          when requested. Map tiles © OpenStreetMap contributors.
+        </p>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE THE DAYS YOURS</p>
+            <h2>Your trip, your itinerary</h2>
+          </div>
+          <div class="planner-actions">
+            <button
+              class="button button-outline"
+              id="saveTripButton"
+              type="button"
+            >
+              Save trip</button
+            ><button
+              class="button button-dark"
+              id="exportTripButton"
+              type="button"
+              title="Open the print dialog, then choose Save as PDF"
+            >
+              Save itinerary as PDF ↓
+            </button>
+          </div>
+        </div>
+        <div class="trip-details">
+          <label
+            >Trip name<input
+              id="tripName"
+              type="text"
+              value="My next adventure"
+          /></label>
+          <label>Start date<input id="startDate" type="date" /></label>
+          <label
+            >Number of days<select id="dayCount">
+              <option>2</option>
+              <option>3</option>
+              <option selected>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+              <option>10</option>
+            </select></label
+          >
+        </div>
+        <div class="planner-board">
+          <aside class="activity-bank">
+            <div class="bank-heading">
+              <h3>Saved places</h3>
+              <span>DRAG TO A DAY</span>
+            </div>
+            <p class="bank-description">
+              Add places from the guide, then drag them into your schedule.
+            </p>
+            <div id="activityBank" class="activity-bank-list">
+              <div class="empty-state">
+                Explore a destination and add places to get started.
+              </div>
+            </div>
+            <div class="add-custom">
+              <h4>Add your own activity</h4>
+              <input
+                id="customActivityName"
+                type="text"
+                placeholder="e.g. Dinner reservation"
+              /><button
+                class="button button-outline button-full"
+                id="addCustomActivity"
+                type="button"
+              >
+                + Add activity
+              </button>
+            </div>
+          </aside>
+          <div class="days-area" id="daysArea"></div>
+        </div>
+        <div class="planner-finish">
+          <p>
+            Trip planned? Make a postcard from the memories you’re about to
+            make.
+          </p>
+          <a class="button button-dark" href="keepsakes.html"
+            >Continue to Postcard Studio <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="planner-footer">
+          <span id="activitySummary">0 planned activities</span
+          ><strong>Activity estimates: <span id="totalCost">$0</span></strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">P.</span><span>POSTCARD</span></a
+      >
+      <p>Plan the trip. Keep the memories.</p>
+      <span>MADE FOR THE WAY YOU WANDER ✳</span>
+    </footer>
+    <dialog
+      class="trips-dialog"
+      id="tripsDialog"
+      aria-labelledby="tripsDialogTitle"
+    >
+      <div class="trips-dialog-heading">
+        <div>
+          <p class="eyebrow">YOUR TRAVEL DESK</p>
+          <h2 id="tripsDialogTitle">My trips</h2>
+        </div>
+        <button
+          class="icon-close"
+          id="closeTripsDialog"
+          type="button"
+          aria-label="Close saved trips"
+        >
+          ×
+        </button>
+      </div>
+      <div id="savedTripsList" class="saved-trips-list"></div>
+      <button
+        class="button button-dark button-full"
+        id="newTripButton"
+        type="button"
+      >
+        Start a new trip <span aria-hidden="true">→</span>
+      </button>
+    </dialog>
+    <div
+      class="site-toast"
+      id="siteToast"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
