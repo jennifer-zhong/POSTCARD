@@ -254,13 +254,15 @@ async function loadDestination() {
 async function loadPlaces(mode = state.placeMode) {
   const { name, latitude, longitude } = state.destination;
   const cacheKey = `${latitude},${longitude}:${mode}`;
-  state.placeMode = mode;
-  if (state.placeCache.has(cacheKey)) {
-    state.places = state.placeCache.get(cacheKey);
-    renderPlaces();
-    renderMapMarkers();
-    return;
-  }
+
+  const cachedPlaces = sessionStorage.getItem(cacheKey);
+
+if (cachedPlaces) {
+  state.places = JSON.parse(cachedPlaces);
+  renderPlaces();
+  renderMapMarkers();
+  return;
+}   
   const query = new URLSearchParams({
     query:
       mode === "restaurants"
@@ -275,15 +277,24 @@ async function loadPlaces(mode = state.placeMode) {
     const response = await fetch(`${API_BASE}/places/search?${query}`, {
       headers: apiHeaders(),
     });
+    
     if (!response.ok) {
-      if (response.status === 429)
-        throw new Error(
-          "Places search is rate-limited. Please try again in a minute.",
-        );
-      throw new Error(
-        "Places search is unavailable. Check your API key and try again.",
-      );
+    const errorDetails = await response.text();
+
+    console.error("Places API error:", {
+        status: response.status,
+        statusText: response.statusText,
+        details: errorDetails,
+        retryAfter: response.headers.get("Retry-After"),
+    });
+
+    throw new Error(
+        response.status === 429
+        ? "The Places API has reached a request limit. Check the console for details."
+        : `Places API error (${response.status}). Check the console for details.`
+    );
     }
+
     const data = await response.json();
     state.places = (data.places || [])
       .map((place) => ({
@@ -307,6 +318,7 @@ async function loadPlaces(mode = state.placeMode) {
           Number.isFinite(place.latitude) && Number.isFinite(place.longitude),
       );
     state.placeCache.set(cacheKey, state.places);
+    sessionStorage.setItem(cacheKey, JSON.stringify(state.places));
     renderPlaces();
     renderMapMarkers();
     const destinationStatus = $("#destinationStatus");
