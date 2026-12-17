@@ -748,15 +748,46 @@ function updatePostcard() {
     `postcard theme-${$("#postcardTheme").value}`;
 }
 
+
 function renderDecorations(layer, decorations) {
   if (!layer) return;
+
   layer.innerHTML = decorations
     .map(
       (decoration, index) => `
-    <span class="placed-sticker${decoration.image ? " is-image-sticker" : ""}" draggable="true" data-sticker-index="${index}" style="left:${decoration.x}%;top:${decoration.y}%" aria-label="Move ${escapeHTML(decoration.alt || decoration.mark || "sticker")}">${decoration.image ? `<img draggable="false" src="${escapeHTML(decoration.image)}" alt="${escapeHTML(decoration.alt || "Vintage travel sticker")}" crossorigin="anonymous">` : escapeHTML(decoration.mark || "")}<button class="decoration-remove" type="button" data-remove-decoration="${index}" aria-label="Remove decoration">×</button></span>`,
+    <span
+      class="placed-sticker${decoration.image ? " is-image-sticker" : ""}"
+      draggable="true"
+      data-sticker-index="${index}"
+      style="
+        left:${decoration.x}%;
+        top:${decoration.y}%;
+        width:${decoration.width || 100}px;
+        height:${decoration.height || 100}px;
+      "
+      aria-label="Move ${escapeHTML(decoration.alt || decoration.mark || "sticker")}"
+    >
+      ${
+        decoration.image
+          ? `<img draggable="false" src="${escapeHTML(decoration.image)}" alt="${escapeHTML(decoration.alt || "Vintage travel sticker")}" crossorigin="anonymous">`
+          : escapeHTML(decoration.mark || "")
+      }
+      <button
+        class="decoration-remove"
+        type="button"
+        data-remove-decoration="${index}"
+        aria-label="Remove decoration"
+      >×</button>
+      ${
+        decoration.image
+          ? `<span class="sticker-resize-handle" aria-label="Resize sticker"></span>`
+          : ""
+      }
+    </span>`,
     )
     .join("");
 }
+
 
 function addDecoration(target, sticker, x = 50, y = 50) {
   const decorations =
@@ -909,47 +940,97 @@ function initDecorations() {
       );
       renderDecorations(layer, decorations);
     });
+    
     layer.addEventListener("pointerdown", (event) => {
-      const sticker = event.target.closest(".placed-sticker");
-      if (!sticker || event.target.closest(".decoration-remove")) return;
-      event.preventDefault();
-      try {
+    const sticker = event.target.closest(".placed-sticker");
+
+    if (!sticker || event.target.closest(".decoration-remove")) return;
+
+    event.preventDefault();
+
+    const isResizing = event.target.closest(".sticker-resize-handle");
+    const index = Number(sticker.dataset.stickerIndex);
+
+    try {
         sticker.setPointerCapture(event.pointerId);
-      } catch {}
-      movingSticker = {
+    } catch {}
+
+    movingSticker = {
         pointerId: event.pointerId,
-        index: Number(sticker.dataset.stickerIndex),
+        index,
         sticker,
-      };
-      sticker.classList.add("is-moving");
-    });
-    layer.addEventListener("pointermove", (event) => {
-      if (!movingSticker || movingSticker.pointerId !== event.pointerId) return;
-      const point = decorationPoint(event, surface);
-      movingSticker.sticker.style.left = `${Math.max(4, Math.min(96, point.x))}%`;
-      movingSticker.sticker.style.top = `${Math.max(4, Math.min(96, point.y))}%`;
-    });
-    const finishStickerMove = (event) => {
-      if (!movingSticker || movingSticker.pointerId !== event.pointerId) return;
-      const target = layer.dataset.decorationLayer;
-      const decorations =
-        target === "scrapbook"
-          ? state.scrapbookDecorations
-          : state.postcardDecorations;
-      const point = decorationPoint(event, surface);
-      decorations[movingSticker.index].x = Math.max(4, Math.min(96, point.x));
-      decorations[movingSticker.index].y = Math.max(4, Math.min(96, point.y));
-      localStorage.setItem(
-        target === "scrapbook"
-          ? "postmark-scrapbook-decorations"
-          : "postmark-postcard-decorations",
-        JSON.stringify(decorations),
-      );
-      movingSticker = null;
-      renderDecorations(layer, decorations);
+        mode: isResizing ? "resize" : "move",
+        startX: event.clientX,
+        startY: event.clientY,
+        startWidth: sticker.offsetWidth,
+        startHeight: sticker.offsetHeight,
+        startLeft: parseFloat(sticker.style.left),
+        startTop: parseFloat(sticker.style.top),
     };
+
+    sticker.classList.add("is-moving");
+    });
+
+    layer.addEventListener("pointermove", (event) => {
+    if (!movingSticker || movingSticker.pointerId !== event.pointerId) return;
+
+    const item = movingSticker;
+
+    if (item.mode === "resize") {
+        const dx = event.clientX - item.startX;
+        const dy = event.clientY - item.startY;
+
+        const width = Math.max(30, Math.min(350, item.startWidth + dx));
+        const height = Math.max(30, Math.min(350, item.startHeight + dy));
+
+        item.sticker.style.width = `${width}px`;
+        item.sticker.style.height = `${height}px`;
+    } else {
+        const point = decorationPoint(event, surface);
+
+        item.sticker.style.left = `${Math.max(2, Math.min(98, point.x))}%`;
+        item.sticker.style.top = `${Math.max(2, Math.min(98, point.y))}%`;
+    }
+    });
+
+    const finishStickerMove = (event) => {
+    if (!movingSticker || movingSticker.pointerId !== event.pointerId) return;
+
+    const item = movingSticker;
+    const target = layer.dataset.decorationLayer;
+
+    const decorations =
+        target === "scrapbook"
+        ? state.scrapbookDecorations
+        : state.postcardDecorations;
+
+    const decoration = decorations[item.index];
+
+    if (decoration) {
+        if (item.mode === "resize") {
+        decoration.width = item.sticker.offsetWidth;
+        decoration.height = item.sticker.offsetHeight;
+        } else {
+        const point = decorationPoint(event, surface);
+        decoration.x = Math.max(2, Math.min(98, point.x));
+        decoration.y = Math.max(2, Math.min(98, point.y));
+        }
+    }
+
+    localStorage.setItem(
+        target === "scrapbook"
+        ? "postmark-scrapbook-decorations"
+        : "postmark-postcard-decorations",
+        JSON.stringify(decorations),
+    );
+
+    movingSticker = null;
+    renderDecorations(layer, decorations);
+    };
+
     layer.addEventListener("pointerup", finishStickerMove);
     layer.addEventListener("pointercancel", finishStickerMove);
+
     layer.addEventListener("click", (event) => {
       const button = event.target.closest("[data-remove-decoration]");
       if (!button) return;
@@ -999,7 +1080,7 @@ function renderScrapbook() {
   grid.innerHTML = state.postcards
     .map(
       (card) => `
-    <article class="scrapbook-card" draggable="true" data-postcard-id="${escapeHTML(card.id)}">
+    <article class="scrapbook-card theme-${escapeHTML(card.theme || "cream")}" draggable="true" data-postcard-id="${escapeHTML(card.id)}">
       <button
         class="scrapbook-delete"
         type="button"

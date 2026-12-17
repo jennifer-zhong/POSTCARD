@@ -80,7 +80,7 @@
               <span class="postcard-front-stamp">✳</span>
             </div>
             <div class="postcard-back">
-              <div class="postmark-circle">POST<br />MARK</div>
+              <br><br>
               <div class="postcard-back-title" id="postcardGreetingPreview">
                 Wish you were here!
               </div>
@@ -98,9 +98,90 @@
               aria-label="Postcard decorations"
             ></div>
           </div>
+          <div class="decoration-tools">
+            <div>
+              <p class="eyebrow">POSTMARKS & STICKERS</p>
+              <p class="decoration-caption">
+                Drag a sticker onto your card, or tap to place it. Once placed, drag the bottom right corner to resize!
+              </p>
+            </div>
+            
+            <div
+            class="sticker-tray"
+            data-decoration-target="postcard"
+            aria-label="Postcard stickers"
+            >
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="passport"
+                aria-label="Passport sticker"
+                title="Passport"
+            >
+                <img src="passport.png" alt="Vintage passport sticker" />
+            </button>
+
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="floral-border"
+                aria-label="Floral border sticker"
+                title="Floral border"
+            >
+                <img src="floral-border.png" alt="Floral border sticker" />
+            </button>
+
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="postage-stamp"
+                aria-label="Postage stamp sticker"
+                title="Postage stamp"
+            >
+                <img src="postage-stamp.png" alt="Vintage postage stamp sticker" />
+            </button>
+
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="stamps"
+                aria-label="Stamps sticker"
+                title="Travel stamps"
+            >
+                <img src="stamps.png" alt="Collection of vintage travel stamps" />
+            </button>
+
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="suitcase"
+                aria-label="Suitcase sticker"
+                title="Suitcase"
+            >
+                <img src="suitcase.png" alt="Vintage suitcase sticker" />
+            </button>
+
+            <button
+                class="sticker sticker-image"
+                type="button"
+                draggable="true"
+                data-sticker="white-flowers"
+                aria-label="White flowers sticker"
+                title="White flowers"
+            >
+                <img src="white-flowers.png" alt="White flowers sticker" />
+            </button>
+            </div>
+
+          </div>
           <div class="postcard-controls">
             <label
-              >Postcard greeting<input
+              >Postcard Greeting<input
                 id="postcardGreeting"
                 type="text"
                 maxlength="48"
@@ -108,26 +189,25 @@
                 value="Wish you were here!"
             /></label>
             <label
-              >Postcard location<input
+              >Location<input
                 id="postcardLocation"
                 type="text"
                 placeholder="Greetings from..."
                 value="Greetings from somewhere lovely"
             /></label>
             <label
-              >Your message<textarea
+              >Your Message<textarea
                 id="postcardMessage"
                 rows="2"
                 placeholder="Write a little note..."
-              >
-A little sunshine, a new favorite place, and memories to bring home.</textarea>
+              >A little sunshine, a new favorite place, and memories to bring home.</textarea>
             </label>
             <label
               >Background<select id="postcardTheme">
                 <option value="cream">Vintage paper</option>
                 <option value="blue">Coastal blue</option>
                 <option value="pink">Rose pink</option>
-                <option value="sage">Sage & olive</option>
+                <option value="sage">Sage</option>
               </select></label
             >
             <div class="postcard-buttons">
@@ -147,91 +227,7 @@ A little sunshine, a new favorite place, and memories to bring home.</textarea>
             </div>
             <p class="saved-message" id="postcardStatus" aria-live="polite"></p>
           </div>
-          <div class="decoration-tools">
-            <div>
-              <p class="eyebrow">POSTMARKS & PAPER BITS</p>
-              <p class="decoration-caption">
-                Drag a sticker onto your card, or tap to place it.
-              </p>
-            </div>
-            <div
-              class="sticker-tray"
-              data-decoration-target="postcard"
-              aria-label="Postcard stickers"
-            >
-              <button
-                class="sticker sticker-image"
-                type="button"
-                draggable="true"
-                data-sticker="flower"
-                aria-label="Flower bouquet sticker"
-                title="Flower bouquet"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=240&h=240&q=85"
-                  alt="Vintage bouquet of flowers"
-                  crossorigin="anonymous"
-                />
-              </button>
-              <button
-                class="sticker sticker-image"
-                type="button"
-                draggable="true"
-                data-sticker="postcard"
-                aria-label="Postcard stamp sticker"
-                title="Postcard stamp"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=240&h=240&q=85"
-                  alt="Vintage travel journal"
-                  crossorigin="anonymous"
-                />
-              </button>
-              <button
-                class="sticker sticker-image"
-                type="button"
-                draggable="true"
-                data-sticker="coast"
-                aria-label="Coastal travel sticker"
-                title="Coastal escape"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=240&h=240&q=85"
-                  alt="Sunny vintage-style beach"
-                  crossorigin="anonymous"
-                />
-              </button>
-              <button
-                class="sticker sticker-image"
-                type="button"
-                draggable="true"
-                data-sticker="postmark"
-                aria-label="Postmark sticker"
-                title="Postmark"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=240&h=240&q=85"
-                  alt="Handwritten travel letter"
-                  crossorigin="anonymous"
-                />
-              </button>
-              <button
-                class="sticker sticker-image"
-                type="button"
-                draggable="true"
-                data-sticker="postcard-flower"
-                aria-label="Postcard flower sticker"
-                title="Postcard flower"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=240&h=240&q=85"
-                  alt="Leafy botanical postcard sticker"
-                  crossorigin="anonymous"
-                />
-              </button>
-            </div>
-          </div>
-        </div>
+          
       </section>
 
       <section class="scrapbook-section">
@@ -249,7 +245,7 @@ A little sunshine, a new favorite place, and memories to bring home.</textarea>
           </button>
         </div>
         <p class="scrapbook-decorate-intro">
-          Your scrapbook gathers the postcards you decorate and save above.
+          Your scrapbook gathers the postcards you create and save above. Drag to rearrange cards.
         </p>
         <div class="scrapbook-canvas" id="scrapbookCanvas">
           <div id="scrapbookGrid" class="scrapbook-grid">
