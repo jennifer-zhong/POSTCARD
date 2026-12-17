@@ -985,29 +985,149 @@ function initDecorations() {
   $("#exportScrapbookButton")?.addEventListener("click", downloadScrapbook);
 }
 
+
 function renderScrapbook() {
   const grid = $("#scrapbookGrid");
   if (!grid) return;
+
   if (!state.postcards.length) {
     grid.innerHTML =
       '<div class="empty-state">Your saved postcards will appear here.</div>';
     return;
   }
+
   grid.innerHTML = state.postcards
     .map(
       (card) => `
-    <article class="scrapbook-card">
-        <div class="scrapbook-thumb">${card.photo ? `<img src="${escapeHTML(card.photo)}" alt="Postcard from ${escapeHTML(card.location || "a favorite place")}" loading="lazy">` : "A little memory"}</div>
-        <p>${escapeHTML(card.location || "A favorite place")}</p>
-        <strong class="scrapbook-greeting">${escapeHTML(card.greeting || "Wish you were here!")}</strong>
-        <small class="scrapbook-message">${escapeHTML(card.message || "")}</small>
+    <article class="scrapbook-card" draggable="true" data-postcard-id="${escapeHTML(card.id)}">
+      <button
+        class="scrapbook-delete"
+        type="button"
+        data-delete-postcard="${escapeHTML(card.id)}"
+        aria-label="Remove postcard"
+        title="Remove postcard"
+      >×</button>
+
+      <div class="scrapbook-thumb">
+        ${card.photo
+          ? `<img src="${escapeHTML(card.photo)}" alt="Postcard from ${escapeHTML(card.location || "a favorite place")}" loading="lazy">`
+          : "A little memory"}
+      </div>
+      <p>${escapeHTML(card.location || "A favorite place")}</p>
+      <strong class="scrapbook-greeting">${escapeHTML(card.greeting || "Wish you were here!")}</strong>
+      <small class="scrapbook-message">${escapeHTML(card.message || "")}</small>
     </article>`,
     )
     .join("");
 }
 
+
+function initScrapbookInteractions() {
+  const grid = $("#scrapbookGrid");
+  if (!grid) return;
+
+  let draggedCardId = null;
+
+  // Remove a postcard when its X button is clicked
+  grid.addEventListener("click", (event) => {
+    const deleteButton = event.target.closest("[data-delete-postcard]");
+    if (!deleteButton) return;
+
+    const id = deleteButton.dataset.deletePostcard;
+
+    state.postcards = state.postcards.filter(
+      (card) => card.id !== id
+    );
+
+    localStorage.setItem(
+      "postmark-postcards",
+      JSON.stringify(state.postcards)
+    );
+
+    renderScrapbook();
+    showToast("Postcard removed from your scrapbook.");
+  });
+
+  // Start dragging a postcard
+  grid.addEventListener("dragstart", (event) => {
+    const card = event.target.closest(".scrapbook-card");
+    if (!card) return;
+
+    // Don't start dragging when clicking the delete button
+    if (event.target.closest(".scrapbook-delete")) {
+      event.preventDefault();
+      return;
+    }
+
+    draggedCardId = card.dataset.postcardId;
+
+    event.dataTransfer.setData("text/plain", draggedCardId);
+    event.dataTransfer.effectAllowed = "move";
+
+    card.classList.add("is-dragging");
+  });
+
+  // Allow postcards to be dropped onto other postcards
+  grid.addEventListener("dragover", (event) => {
+    const card = event.target.closest(".scrapbook-card");
+    if (!card) return;
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+  });
+
+  // Rearrange postcards when dropped
+  grid.addEventListener("drop", (event) => {
+    const targetCard = event.target.closest(".scrapbook-card");
+    if (!targetCard) return;
+
+    event.preventDefault();
+
+    const targetId = targetCard.dataset.postcardId;
+    const draggedId =
+      draggedCardId || event.dataTransfer.getData("text/plain");
+
+    if (!draggedId || draggedId === targetId) return;
+
+    const draggedIndex = state.postcards.findIndex(
+      (card) => card.id === draggedId
+    );
+
+    const targetIndex = state.postcards.findIndex(
+      (card) => card.id === targetId
+    );
+
+    if (draggedIndex < 0 || targetIndex < 0) return;
+
+    const [movedCard] = state.postcards.splice(draggedIndex, 1);
+
+    const newTargetIndex = state.postcards.findIndex(
+      (card) => card.id === targetId
+    );
+
+    state.postcards.splice(newTargetIndex, 0, movedCard);
+
+    localStorage.setItem(
+      "postmark-postcards",
+      JSON.stringify(state.postcards)
+    );
+
+    renderScrapbook();
+  });
+
+  // Remove the dragging appearance when finished
+  grid.addEventListener("dragend", () => {
+    draggedCardId = null;
+    grid.querySelectorAll(".is-dragging").forEach((card) => {
+      card.classList.remove("is-dragging");
+    });
+  });
+}
+
+
 function savePostcard() {
   const card = {
+    id: `postcard-${Date.now()}`,
     greeting: $("#postcardGreeting").value,
     location: $("#postcardLocation").value,
     message: $("#postcardMessage").value,
@@ -1078,16 +1198,31 @@ async function downloadScrapbook() {
   }
 }
 
+
 function loadSavedPostcards() {
   try {
     state.postcards = JSON.parse(
-      localStorage.getItem("postmark-postcards") || "[]",
+      localStorage.getItem("postmark-postcards") || "[]"
     );
+
+    // Give older saved postcards IDs if they don't have them
+    state.postcards = state.postcards.map((card, index) => ({
+      ...card,
+      id: card.id || `postcard-${Date.now()}-${index}`,
+    }));
+
+    localStorage.setItem(
+      "postmark-postcards",
+      JSON.stringify(state.postcards)
+    );
+
   } catch {
     state.postcards = [];
   }
+
   renderScrapbook();
 }
+
 
 async function recommendDestination(event) {
   event.preventDefault();
@@ -1384,8 +1519,10 @@ function initKeepsakePage() {
   $("#savePostcardButton")?.addEventListener("click", savePostcard);
   $("#downloadPostcardButton")?.addEventListener("click", downloadPostcard);
   initDecorations();
+  initScrapbookInteractions();
   loadSavedPostcards();
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
   initSiteNavigation();

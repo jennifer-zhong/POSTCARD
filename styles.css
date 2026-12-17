@@ -1772,6 +1772,45 @@ h2 em {
   white-space: nowrap;
   border: 0;
 }
+.scrapbook-card {
+  position: relative;
+  cursor: grab;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.scrapbook-card:active {
+  cursor: grabbing;
+}
+
+.scrapbook-card.is-dragging {
+  opacity: 0.4;
+}
+
+.scrapbook-grid.drag-over {
+  outline: 2px dashed var(--sage);
+  outline-offset: 5px;
+}
+
+/* Remove postcard button */
+.scrapbook-delete {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 5;
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scrapbook-delete:hover {
+  background: var(--terracotta);
+}
 @media (max-width: 900px) {
   .hero {
     padding-left: 6%;
