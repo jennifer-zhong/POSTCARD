@@ -52,7 +52,35 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(57, 58, 52, 0.12);
+  border-bottom: none;
+}
+.site-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    #bd795e 0 18px,
+    #fffdf8 18px 36px,
+    #78816e 36px 54px,
+    #fffdf8 54px 72px
+  );
+  content: "";
+  z-index: 5;
+}
+.home-header::after {
+  background:
+    linear-gradient(90deg, #252b27b8 0%, #252b277f 43%, #252b2726 100%),
+    linear-gradient(0deg, #252b276b, transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      #bd795e 0 18px,
+      #fffdf8 18px 36px,
+      #78816e 36px 54px,
+      #fffdf8 54px 72px
+    );
 }
 .brand {
   display: inline-flex;
@@ -269,7 +297,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   text-align: center;
 }
 .hero-scroll-link {
@@ -374,6 +402,16 @@ body.has-destination .trip-page-intro {
   flex: 0 0 auto;
   min-height: 36px;
   font-size: 10px;
+  margin-left: auto;
+  align-self: flex-end;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+  .change-destination-button {
+    margin-left: 0;
+    align-self: flex-start;
+  }
 }
 .place-item {
   align-items: start;
@@ -427,6 +465,9 @@ body.has-destination .trip-page-intro {
 }
 .keepsake-hero h1 {
   font-size: 55px;
+}
+.keepsake-hero h1 em {
+  color: #d99a70;
 }
 .keepsake-hero .postcard-workspace {
   width: 100%;
@@ -1495,9 +1536,15 @@ h2 em {
   letter-spacing: 0.13em;
 }
 .postcard-front-caption {
-  padding: 10px 3px 0;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 3px 3px;
   color: #56564c;
-  font: italic 17px var(--serif);
+  font: italic clamp(10px, 1.5vw, 17px)/1.25 var(--serif);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.25;
 }
 .postcard-front-stamp {
   position: absolute;
@@ -1936,7 +1983,120 @@ h2 em {
   background-color: #e4e8dc;
 }
 
+/* Scroll arrow hover effects */
+.hero-scroll-link b,
+.section-scroll-link b {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
 
+.hero-scroll-link:hover b {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.section-scroll-link:hover b {
+  background-color: rgba(189, 121, 94, 0.2);
+}
+/* More spacious itinerary activity cards */
+.scheduled-item {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.scheduled-item-heading,
+.scheduled-item > small {
+  grid-column: 1 / -1;
+}
+
+.scheduled-item-heading {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.scheduled-item .schedule-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.scheduled-item .schedule-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px;
+  font-size: 11px;
+}
+
+.scheduled-item .move-day-field {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  gap: 10px;
+  font-size: 9px;
+}
+
+.scheduled-item .move-day-field select {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+}
+
+.scheduled-item .schedule-note {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 9px;
+  font-size: 10px;
+}
+
+/* Larger section headings */
+.popular-section .section-heading h2,
+.quiz-intro h2 {
+  font-size: clamp(40px, 4.5vw, 56px);
+}
+
+/* Larger quiz description */
+.quiz-intro > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Larger quiz questions and choices */
+.quiz-field label {
+  font-size: 12px;
+}
+
+.quiz-field select {
+  font-size: 12px;
+}
+
+.quiz-topline {
+  font-size: 9px;
+}
+
+.plane-icon {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.my-trips-button {
+  gap: 9px;
+}
 @media (max-width: 900px) {
   .hero {
     padding-left: 6%;
@@ -1971,6 +2131,7 @@ h2 em {
     padding: 0 18px;
     flex-wrap: nowrap;
     gap: 12px;
+    position: relative;
   }
   .menu-toggle {
     display: block;
@@ -2346,5 +2507,83 @@ h2 em {
     height: 40px;
     min-width: 40px;
     min-height: 40px;
+  }
+
+}
+@media (max-width: 390px) {
+  .scheduled-item {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .scheduled-item-heading,
+  .scheduled-item > small,
+  .scheduled-item .move-day-field,
+  .scheduled-item .schedule-note {
+    grid-column: 1;
+  }
+
+  .scheduled-item .schedule-field {
+    width: 100%;
+  }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 30px 24px;
+  }
+
+  .site-footer .brand {
+    margin-bottom: 2px;
+  }
+
+  .site-footer p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .site-footer > span {
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 8px;
+  }
+}
+
+/* Keep postcard captions readable at smaller sizes */
+@media (max-width: 900px) {
+  .keepsake-hero .postcard {
+    aspect-ratio: 1.35;
+  }
+
+  .keepsake-hero .postcard-front,
+  .keepsake-hero .postcard-back {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .keepsake-hero .postcard-photo {
+    min-height: 0;
+  }
+
+  .keepsake-hero .postcard-front-caption {
+    font-size: clamp(10px, 1.5vw, 14px);
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 650px) {
+  .keepsake-hero .postcard {
+    aspect-ratio: 1.25;
+  }
+
+  .keepsake-hero .postcard-front-caption {
+    font-size: 12px;
   }
 }
