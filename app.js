@@ -546,7 +546,6 @@ function renderSchedule() {
         <small>${escapeHTML(item.category || "Personal activity")}</small>
         <label class="schedule-field">Time<input type="time" data-time-id="${escapeHTML(item.id)}" data-time-day="${day}" value="${escapeHTML(item.time || "")}"></label>
         <label class="schedule-field">Estimate ($)<input type="number" min="0" step="1" inputmode="decimal" data-cost-id="${escapeHTML(item.id)}" data-cost-day="${day}" value="${escapeHTML(item.estimatedCost ?? "")}" placeholder="Add estimate"></label>
-              <label class="move-day-field">Move to<select data-move-day="${escapeHTML(item.id)}" data-from-day="${day}">${Array.from({ length: days }, (_, index) => `<option value="${index + 1}" ${index + 1 === day ? "selected" : ""}>Day ${index + 1}</option>`).join("")}</select></label>
         <input class="schedule-note" type="text" data-note-id="${escapeHTML(item.id)}" data-note-day="${day}" placeholder="Add a note..." value="${escapeHTML(item.note || "")}">
       </article>`,
               )
